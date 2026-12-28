@@ -68,7 +68,8 @@ def main(argv: list[str] | None = None) -> int:
                 shared = _fmt_usd(summary.total_shared_cost_q2_usd, signed=False)
                 print(
                     f"Scope: {summary.bu_count} BUs | {summary.pool_count} shared pools | "
-                    f"Shared Pool Total: {shared} | Max Drift: ${summary.max_conservation_drift_usd:.2f}"
+                    f"Shared Pool Total: {shared} | "
+                    f"Max Drift: ${summary.max_conservation_drift_usd:.2f}"
                 )
                 print("-" * 78)
                 print(
@@ -105,7 +106,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "methods":
             d_map = {r.bu_code: r for r in allocate_direct(q2_bus, q2_pools)}
             r_map = {r.bu_code: r for r in allocate_reciprocal(q2_bus, q2_pools)}
-            print(f"{'Business Unit':<22} {'Pre-Alloc':>14} {'Direct Post':>15} {'Recip Post':>15} {'Delta':>13}")
+            hdr = (
+                f"{'Business Unit':<22} {'Pre-Alloc':>14} "
+                f"{'Direct Post':>15} {'Recip Post':>15} {'Delta':>13}"
+            )
+            print(hdr)
             print("-" * 82)
             for bu in q2_bus:
                 d_res, r_res = d_map[bu.bu_code], r_map[bu.bu_code]
@@ -119,12 +124,17 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "shocks":
             shocks = analyze_phantom_shocks(q1_bus, q1_pools, q2_bus, q2_pools)
-            print(f"{'Business Unit':<22} {'Q1 Margin':>14} {'Q2 Margin':>14} {'Own Chg':>13} {'Peer Shock':>14}")
+            hdr = (
+                f"{'Business Unit':<22} {'Q1 Margin':>14} "
+                f"{'Q2 Margin':>14} {'Own Chg':>13} {'Peer Shock':>14}"
+            )
+            print(hdr)
             print("-" * 80)
             for s in shocks:
                 print(
                     f"{s.bu_code:<22} {_fmt_usd(s.q1_post_margin_usd):>14} "
-                    f"{_fmt_usd(s.q2_post_margin_usd):>14} {_fmt_usd(s.own_operating_change_usd):>13} "
+                    f"{_fmt_usd(s.q2_post_margin_usd):>14} "
+                    f"{_fmt_usd(s.own_operating_change_usd):>13} "
                     f"{_fmt_usd(s.external_denominator_shock_usd):>14}"
                 )
             return 0

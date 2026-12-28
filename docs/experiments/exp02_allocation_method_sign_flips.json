@@ -1,0 +1,62 @@
+{
+  "experiment": "exp02_allocation_method_sign_flips",
+  "business_units": [
+    {
+      "bu_code": "BU-RETAIL-BANK",
+      "pre_alloc_margin_usd": 3700000.0,
+      "direct_post_margin_usd": 1821981.22,
+      "reciprocal_post_margin_usd": 1866029.0,
+      "step_down_min_margin_usd": 1744125.4,
+      "step_down_max_margin_usd": 1950323.15,
+      "step_down_order_spread_usd": 206197.75,
+      "all_methods_spread_usd": 206197.75,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-CORP-LENDING",
+      "pre_alloc_margin_usd": 2250000.0,
+      "direct_post_margin_usd": 409191.11,
+      "reciprocal_post_margin_usd": 289884.31,
+      "step_down_min_margin_usd": 136302.6,
+      "step_down_max_margin_usd": 543799.6,
+      "step_down_order_spread_usd": 407497.0,
+      "all_methods_spread_usd": 407497.0,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-PAYMENTS-MERCH",
+      "pre_alloc_margin_usd": 1830000.0,
+      "direct_post_margin_usd": 18393.96,
+      "reciprocal_post_margin_usd": 97452.64,
+      "step_down_min_margin_usd": -71511.04,
+      "step_down_max_margin_usd": 198389.66,
+      "step_down_order_spread_usd": 269900.7,
+      "all_methods_spread_usd": 269900.7,
+      "profitability_sign_flipped": true
+    },
+    {
+      "bu_code": "BU-WEALTH-MGMT",
+      "pre_alloc_margin_usd": 1230000.0,
+      "direct_post_margin_usd": 193155.22,
+      "reciprocal_post_margin_usd": 207822.85,
+      "step_down_min_margin_usd": 121745.89,
+      "step_down_max_margin_usd": 279909.6,
+      "step_down_order_spread_usd": 158163.71,
+      "all_methods_spread_usd": 158163.71,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-TREASURY-MKTS",
+      "pre_alloc_margin_usd": 1800000.0,
+      "direct_post_margin_usd": -32721.51,
+      "reciprocal_post_margin_usd": -51188.81,
+      "step_down_min_margin_usd": -158404.84,
+      "step_down_max_margin_usd": 74189.84,
+      "step_down_order_spread_usd": 232594.68,
+      "all_methods_spread_usd": 232594.68,
+      "profitability_sign_flipped": true
+    }
+  ],
+  "sign_flip_count": 2,
+  "max_step_down_order_spread_usd": 407497.0
+}

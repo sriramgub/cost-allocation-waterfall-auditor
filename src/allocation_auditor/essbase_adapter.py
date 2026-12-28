@@ -23,7 +23,10 @@ def parse_essbase_rules(path: Path | str | None = None) -> dict[str, EssbaseRule
 
     for match in RULE_BLOCK_RE.finditer(text):
         rule_name = match.group("name").strip()
-        kv = {m.group("key").strip(): m.group("val").strip() for m in KV_RE.finditer(match.group("body"))}
+        kv = {
+            m.group("key").strip(): m.group("val").strip()
+            for m in KV_RE.finditer(match.group("body"))
+        }
         for req in ("SOURCE", "DRIVER", "INTER_POOL", "METHOD"):
             if req not in kv:
                 raise EssbaseContractError(f"Rule {rule_name} missing required key {req}")

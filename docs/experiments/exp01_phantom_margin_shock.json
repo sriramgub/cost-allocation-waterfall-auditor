@@ -1,0 +1,76 @@
+{
+  "experiment": "exp01_phantom_margin_shock",
+  "summary": {
+    "bu_count": 5,
+    "pool_count": 3,
+    "total_shared_cost_q1_usd": 8400000.0,
+    "total_shared_cost_q2_usd": 8400000.0,
+    "max_conservation_drift_usd": 0.01,
+    "method_sign_flip_bus": [
+      "BU-PAYMENTS-MERCH",
+      "BU-TREASURY-MKTS"
+    ],
+    "max_method_spread_usd": 407497.0,
+    "max_step_down_order_spread_usd": 407497.0,
+    "phantom_shock_bus": [
+      "BU-PAYMENTS-MERCH",
+      "BU-WEALTH-MGMT"
+    ],
+    "phantom_sign_flip_bus": [],
+    "total_phantom_shock_abs_usd": 253611.31,
+    "fault_count": 4
+  },
+  "shocks": [
+    {
+      "bu_code": "BU-CORP-LENDING",
+      "q1_post_margin_usd": 317560.44,
+      "q2_post_margin_usd": 289884.31,
+      "total_margin_change_usd": -27676.13,
+      "own_operating_change_usd": 100000.0,
+      "external_denominator_shock_usd": -127676.13,
+      "own_inputs_unchanged": false,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-PAYMENTS-MERCH",
+      "q1_post_margin_usd": 251274.38,
+      "q2_post_margin_usd": 97452.64,
+      "total_margin_change_usd": -153821.74,
+      "own_operating_change_usd": 0.0,
+      "external_denominator_shock_usd": -153821.74,
+      "own_inputs_unchanged": true,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-RETAIL-BANK",
+      "q1_post_margin_usd": 1165051.07,
+      "q2_post_margin_usd": 1866029.0,
+      "total_margin_change_usd": 700977.93,
+      "own_operating_change_usd": 200000.0,
+      "external_denominator_shock_usd": 500977.93,
+      "own_inputs_unchanged": false,
+      "profitability_sign_flipped": false
+    },
+    {
+      "bu_code": "BU-TREASURY-MKTS",
+      "q1_post_margin_usd": 18501.69,
+      "q2_post_margin_usd": -51188.81,
+      "total_margin_change_usd": -69690.5,
+      "own_operating_change_usd": 50000.0,
+      "external_denominator_shock_usd": -119690.5,
+      "own_inputs_unchanged": false,
+      "profitability_sign_flipped": true
+    },
+    {
+      "bu_code": "BU-WEALTH-MGMT",
+      "q1_post_margin_usd": 307612.42,
+      "q2_post_margin_usd": 207822.85,
+      "total_margin_change_usd": -99789.57,
+      "own_operating_change_usd": 0.0,
+      "external_denominator_shock_usd": -99789.57,
+      "own_inputs_unchanged": true,
+      "profitability_sign_flipped": false
+    }
+  ],
+  "resolution_floor_pct": 20.0
+}

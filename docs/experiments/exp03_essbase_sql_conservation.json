@@ -1,0 +1,8 @@
+{
+  "experiment": "exp03_essbase_sql_conservation",
+  "essbase_rules_parsed": 3,
+  "sql_q2_shared_pool_usd": 8400000.0,
+  "direct_allocated_usd": 8400000.0,
+  "reciprocal_allocated_usd": 8400000.01,
+  "conservation_drift_usd": 0.01
+}
