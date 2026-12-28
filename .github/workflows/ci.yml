@@ -39,14 +39,14 @@ jobs:
       - name: Verify CLI exit codes
         run: |
           set +e
-          PYTHONPATH=src python3 -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc
+          PYTHONPATH=src python3 -m allocation_auditor.cli --policy config/policy.json audit
           CODE=$?
           set -e
           if [ "$CODE" -ne 2 ]; then
             echo "Expected exit code 2 on audit faults, got $CODE"
             exit 1
           fi
-          PYTHONPATH=src python3 -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc --allow-faults
+          PYTHONPATH=src python3 -m allocation_auditor.cli --policy config/policy.json audit --allow-faults
 
       - name: Write job summary
         if: always()

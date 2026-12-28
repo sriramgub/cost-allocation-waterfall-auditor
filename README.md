@@ -84,10 +84,10 @@ make verify
 verify.bat
 
 # Run the CLI policy audit gate (exits 2 on detected sign flips and phantom shocks)
-PYTHONPATH=src python3 -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc
+PYTHONPATH=src python3 -m allocation_auditor.cli --policy config/policy.json audit
 
 # Inspect Direct vs. Reciprocal Q2 post-allocation margins
-PYTHONPATH=src python3 -m allocation_auditor.cli compare
+PYTHONPATH=src python3 -m allocation_auditor.cli methods
 
 # Isolate Own Operating Change vs. Peer Denominator Shock
 PYTHONPATH=src python3 -m allocation_auditor.cli shocks

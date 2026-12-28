@@ -65,14 +65,13 @@ def main() -> int:
     scenes = [
         (
             "1/3 Policy Audit Gate (Exit Code 2 on Sign Flips & Phantom Shocks)",
-            "python -m allocation_auditor.cli audit --policy config/policy.json "
-            "--essbase essbase/allocation_rules.csc",
-            ["audit", "--policy", "config/policy.json", "--essbase", "essbase/allocation_rules.csc"],
+            "python -m allocation_auditor.cli --policy config/policy.json audit",
+            ["--policy", "config/policy.json", "audit"],
         ),
         (
             "2/3 Direct vs Reciprocal Method Comparison (Q2 Post-Allocation Margins)",
-            "python -m allocation_auditor.cli compare",
-            ["compare"],
+            "python -m allocation_auditor.cli methods",
+            ["methods"],
         ),
         (
             "3/3 Phantom Margin Shock Isolation (Own Change vs Peer Denominator Shock)",

@@ -5,13 +5,13 @@
   "scenes": [
     {
       "title": "1/3 Policy Audit Gate (Exit Code 2 on Sign Flips & Phantom Shocks)",
-      "command": "python -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc",
+      "command": "python -m allocation_auditor.cli --policy config/policy.json audit",
       "exit_code": 2
     },
     {
       "title": "2/3 Direct vs Reciprocal Method Comparison (Q2 Post-Allocation Margins)",
-      "command": "python -m allocation_auditor.cli compare",
-      "exit_code": 2
+      "command": "python -m allocation_auditor.cli methods",
+      "exit_code": 0
     },
     {
       "title": "3/3 Phantom Margin Shock Isolation (Own Change vs Peer Denominator Shock)",
