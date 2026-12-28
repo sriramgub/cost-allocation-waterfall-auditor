@@ -1,0 +1,34 @@
+{
+  "project": "cost-allocation-waterfall-auditor",
+  "quality": {
+    "tests_total": 77,
+    "tests_passed": 77,
+    "tests_failed": 0,
+    "line_coverage_pct": 99.49,
+    "covered_lines": 390,
+    "total_lines": 392
+  },
+  "scope": {
+    "business_unit_count": 5,
+    "shared_pool_count": 3,
+    "total_shared_cost_usd": 8400000.0,
+    "essbase_rules_parsed": 3,
+    "max_conservation_drift_usd": 0.01,
+    "resolution_floor_pct": 20.0
+  },
+  "phantom_shock": {
+    "unchanged_bu_count": 2,
+    "total_phantom_shock_abs_usd": 253611.31,
+    "payments_peer_shock_usd": -153821.74,
+    "wealth_peer_shock_usd": -99789.57,
+    "treasury_peer_shock_usd": -119690.5,
+    "treasury_own_change_usd": 50000.0
+  },
+  "method_sensitivity": {
+    "sign_flip_count": 2,
+    "sign_flip_ratio": "2/5",
+    "max_method_spread_usd": 407497.0,
+    "max_step_down_order_spread_usd": 407497.0,
+    "step_down_orders_tested": 6
+  }
+}

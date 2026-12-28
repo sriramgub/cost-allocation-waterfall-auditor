@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run lint checker
+        run: python3 tools/check_lint.py
+
+      - name: Run deterministic test suite and coverage
+        run: python3 tools/run_tests.py
+
+      - name: Verify anchored numbers in README
+        run: python3 tools/check_numbers.py
+
+      - name: Verify repository hygiene and Pages assets
+        run: python3 tools/check_repo_hygiene.py
+
+      - name: Verify CLI exit codes
+        run: |
+          set +e
+          PYTHONPATH=src python3 -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc
+          CODE=$?
+          set -e
+          if [ "$CODE" -ne 2 ]; then
+            echo "Expected exit code 2 on audit faults, got $CODE"
+            exit 1
+          fi
+          PYTHONPATH=src python3 -m allocation_auditor.cli audit --policy config/policy.json --essbase essbase/allocation_rules.csc --allow-faults
+
+      - name: Write job summary
+        if: always()
+        run: |
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "## Cost Allocation Waterfall Auditor CI (Python ${{ matrix.python-version }})" >> "$GITHUB_STEP_SUMMARY"
+            python3 -c "import json; m=json.load(open('docs/metrics.json')); print(f\"- Tests: {m['quality']['tests_passed']}/{m['quality']['tests_total']} | Coverage: {m['quality']['line_coverage_pct']:.2f}%\")" >> "$GITHUB_STEP_SUMMARY"
+          fi

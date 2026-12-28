@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img"
+     aria-label="Cost Allocation Waterfall Auditor Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="52%" stop-color="#FCE7F0"/>
+      <stop offset="100%" stop-color="#F7D6E4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9D3C66"/>
+      <stop offset="100%" stop-color="#C97B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <circle cx="1070" cy="70" r="140" fill="#FFFFFF" fill-opacity="0.35"/>
+  <circle cx="150" cy="260" r="110" fill="#FDE68A" fill-opacity="0.28"/>
+  <rect x="44" y="34" width="1112" height="232" rx="16" fill="#FFFFFF" fill-opacity="0.72"
+        stroke="#E7C2D1" stroke-width="1.5"/>
+  <rect x="76" y="66" width="126" height="28" rx="14" fill="#F8E1EA"/>
+  <text x="139" y="85" text-anchor="middle" font-family="Georgia, serif" font-size="12"
+        font-weight="700" fill="#7D294E" letter-spacing="1.2">FP&amp;A AUDIT</text>
+  <text x="76" y="142" font-family="Georgia, serif" font-size="40" font-weight="700"
+        fill="#2E1A24">Cost Allocation Waterfall Auditor</text>
+  <text x="76" y="176" font-family="Helvetica, Arial, sans-serif" font-size="18"
+        fill="#5C3D4C">Direct, Step-Down &amp; Reciprocal Solver | Phantom Margin Shock &amp; Essbase Contract Gate</text>
+  <rect x="76" y="196" width="220" height="3" rx="2" fill="url(#accent)"/>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect x="76" y="214" width="242" height="36" rx="8" fill="#FFFBF2" stroke="#EAD4B4"/>
+    <text x="90" y="237" font-size="13" font-weight="700" fill="#3B2330">Shared Pools: $8,400,000.00</text>
+
+    <rect x="334" y="214" width="256" height="36" rx="8" fill="#FFF4F8" stroke="#EBC3D4"/>
+    <text x="348" y="237" font-size="13" font-weight="700" fill="#7D294E">Phantom Erosion: $253,611.31</text>
+
+    <rect x="606" y="214" width="244" height="36" rx="8" fill="#FFFBF2" stroke="#EAD4B4"/>
+    <text x="620" y="237" font-size="13" font-weight="700" fill="#3B2330">Method Sign Flips: 2/5 BUs</text>
+
+    <rect x="866" y="214" width="258" height="36" rx="8" fill="#FFF4F8" stroke="#EBC3D4"/>
+    <text x="880" y="237" font-size="13" font-weight="700" fill="#7D294E">77 Tests | 99.49% Coverage</text>
+  </g>
+</svg>
