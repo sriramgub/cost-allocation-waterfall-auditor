@@ -1,0 +1,14 @@
+{
+  "seed": 20260621,
+  "fiscal_year": 2026,
+  "currency": "USD",
+  "conservation_tolerance_usd": 0.05,
+  "phantom_shock_alert_usd": 75000.0,
+  "method_spread_alert_usd": 50000.0,
+  "min_coverage_line_pct": 95.0,
+  "notes": {
+    "conservation_tolerance_usd": "Max rounding penny drift between total shared pools and allocated BU totals.",
+    "phantom_shock_alert_usd": "External denominator shock > $75k on a zero-change BU triggers phantom-drop alert.",
+    "method_spread_alert_usd": "Direct vs. Reciprocal spread > $50k flags method-sensitive BU profitability."
+  }
+}

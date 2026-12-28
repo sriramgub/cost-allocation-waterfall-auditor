@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.sql linguist-detectable=true
+*.csc linguist-detectable=true
+docs/charts/*.png binary
+docs/bg-*.jpg binary
+assets/*.png binary
+docs/video/*.gif binary
+docs/video/*.mp4 binary
